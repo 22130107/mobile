@@ -97,24 +97,24 @@ git commit -m "feat: add localStorage utility layer with seed fallback"
   - `orderService`: `getAll`, `create`, `update`, `delete`, `deleteAll`
   - `pnlService`: `getAll`, `create`, `update`, `delete`
 
-- [ ] **Step 1: Rewrite `src/services/stockService.ts` to use `localStorage`**
+- [x] **Step 1: Rewrite `src/services/stockService.ts` to use `localStorage`**
 Replace `supabase` queries with `getStorageData` / `setStorageData` from `../lib/localStorage`.
 Generate UUID with `crypto.randomUUID()` on `create`. Sort by `created_at` in `getAll`.
 
-- [ ] **Step 2: Rewrite `src/services/orderService.ts` to use `localStorage`**
+- [x] **Step 2: Rewrite `src/services/orderService.ts` to use `localStorage`**
 Replace `supabase` queries with `getStorageData` / `setStorageData`.
 Generate UUID on `create`. Sort by `order_time` / `created_at` descending in `getAll`.
 
-- [ ] **Step 3: Rewrite `src/services/pnlService.ts` to use `localStorage`**
+- [x] **Step 3: Rewrite `src/services/pnlService.ts` to use `localStorage`**
 Replace `supabase` queries with `getStorageData` / `setStorageData`.
 Generate UUID on `create`. Sort by `sell_date` descending in `getAll`.
 
-- [ ] **Step 4: Verify type safety and no unused Supabase imports**
+- [x] **Step 4: Verify type safety and no unused Supabase imports**
 ```bash
 npx tsc --noEmit
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 ```bash
 git add src/services/stockService.ts src/services/orderService.ts src/services/pnlService.ts
 git commit -m "feat: migrate stock, order, and pnl services to localStorage"
