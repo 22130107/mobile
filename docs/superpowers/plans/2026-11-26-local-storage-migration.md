@@ -127,24 +127,24 @@ git commit -m "feat: migrate stock, order, and pnl services to localStorage"
 **Files:**
 - Remove: `temp_supabase_dump.json`
 
-- [ ] **Step 1: Build the project to verify full bundle compilation**
+- [x] **Step 1: Build the project to verify full bundle compilation**
 ```bash
 npm run build
 ```
 
-- [ ] **Step 2: Verify in browser that local data loads and mutates correctly**
+- [x] **Step 2: Verify in browser that local data loads and mutates correctly**
 Test using browser tool/subagent on `http://localhost:5173/`:
 - Open Stock Portfolio: verify 12 stocks show up.
 - Open Order Book: verify 3 orders show up.
 - Open Realized PnL: verify 22 PnL records show up.
 - Add a test order / stock mutation, reload the browser tab, and verify data persists.
 
-- [ ] **Step 3: Clean up temporary dump file**
+- [x] **Step 3: Clean up temporary dump file**
 ```bash
 Remove-Item temp_supabase_dump.json
 ```
 
-- [ ] **Step 4: Commit and finalize**
+- [x] **Step 4: Commit and finalize**
 ```bash
 git add -A
 git commit -m "chore: cleanup and verify offline local storage migration"
