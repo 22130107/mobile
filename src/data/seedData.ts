@@ -1,4 +1,4 @@
-import { StockRow, OrderRow, RealizedPnLRow } from '../types/database';
+import type { StockRow, OrderRow, RealizedPnLRow } from '../types/database';
 
 export const INITIAL_STOCKS: StockRow[] = [
   {
