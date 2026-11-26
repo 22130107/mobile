@@ -42,10 +42,12 @@ export default function OrderBook({ onNavigate }: OrderBookProps) {
     orderService.getAll(1).then((data) => {
       if (!ignore) {
         setOrders(data);
+        setLoading(false);
       }
     }).catch((error) => {
       if (!ignore) {
         console.error('Lỗi khi tải sổ lệnh:', error);
+        setLoading(false);
       }
     });
     return () => {

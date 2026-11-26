@@ -76,10 +76,12 @@ export default function StockPortfolio({ onNavigate }: StockPortfolioProps) {
     stockService.getAll(selectedAccount).then((data) => {
       if (!ignore) {
         setStocks(data.map(stockService.computeDisplayData));
+        setLoading(false);
       }
     }).catch((error) => {
       if (!ignore) {
         console.error('Lỗi khi tải danh sách cổ phiếu:', error);
+        setLoading(false);
       }
     });
     return () => {
