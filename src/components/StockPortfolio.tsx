@@ -72,7 +72,19 @@ export default function StockPortfolio({ onNavigate }: StockPortfolioProps) {
   };
 
   useEffect(() => {
-    loadStocks(selectedAccount);
+    let ignore = false;
+    stockService.getAll(selectedAccount).then((data) => {
+      if (!ignore) {
+        setStocks(data.map(stockService.computeDisplayData));
+      }
+    }).catch((error) => {
+      if (!ignore) {
+        console.error('Lỗi khi tải danh sách cổ phiếu:', error);
+      }
+    });
+    return () => {
+      ignore = true;
+    };
   }, [selectedAccount]);
 
   const toggleStock = (symbol: string) => {

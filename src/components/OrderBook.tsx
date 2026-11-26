@@ -38,7 +38,19 @@ export default function OrderBook({ onNavigate }: OrderBookProps) {
   };
 
   useEffect(() => {
-    loadOrders();
+    let ignore = false;
+    orderService.getAll(1).then((data) => {
+      if (!ignore) {
+        setOrders(data);
+      }
+    }).catch((error) => {
+      if (!ignore) {
+        console.error('Lỗi khi tải sổ lệnh:', error);
+      }
+    });
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleSaveOrder = async (e: React.FormEvent<HTMLFormElement>) => {

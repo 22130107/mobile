@@ -45,7 +45,19 @@ export default function RealizedPnL({ onNavigate }: RealizedPnLProps) {
   };
 
   useEffect(() => {
-    loadPnls();
+    let ignore = false;
+    pnlService.getAll(1).then((data) => {
+      if (!ignore) {
+        setPnls(data);
+      }
+    }).catch((error) => {
+      if (!ignore) {
+        console.error('Lỗi khi tải lãi lỗ thực hiện:', error);
+      }
+    });
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleSavePnL = async (e: React.FormEvent<HTMLFormElement>) => {
